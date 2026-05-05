@@ -202,10 +202,11 @@ class HomeScreen extends StatelessWidget {
                             children: [
                               CircleAvatar(
                                 radius: 30,
-                                backgroundImage: NetworkImage(
+                                foregroundImage: NetworkImage(
                                   e.categoryImage,
                                   scale: 1.0,
                                 ),
+                                child: const Icon(Icons.image, color: Colors.grey),
                               ),
                               const SizedBox(height: 6),
                               Text(
@@ -241,9 +242,11 @@ class HomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       color: Colors.grey[300],
                     ),
-                    child: Image(
-                      image: NetworkImage(
-                        "https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/64/72/647266a78a39fa490f7b3ec4fb82b044.png",
+                    child: Image.network(
+                      "https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/64/72/647266a78a39fa490f7b3ec4fb82b044.png",
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const Center(
+                        child: Icon(Icons.broken_image, size: 48, color: Colors.grey),
                       ),
                     ),
                   ),
@@ -293,9 +296,14 @@ class HomeScreen extends StatelessWidget {
                               child: Container(
                                 color: Colors.grey[300],
                                 child: Center(
-                                  child: Image(
-                                    image: NetworkImage(e.iamgeUrl),
+                                  child: Image.network(
+                                    e.iamgeUrl,
                                     fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) => const Icon(
+                                      Icons.broken_image,
+                                      size: 48,
+                                      color: Colors.grey,
+                                    ),
                                   ),
                                 ),
                               ),

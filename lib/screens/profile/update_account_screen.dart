@@ -200,7 +200,8 @@ class UpdateAccountScreen extends StatelessWidget {
                 ),
                 child: const CircleAvatar(
                   radius: 50,
-                  backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+                  foregroundImage: NetworkImage('https://i.pravatar.cc/300'),
+                  child: Icon(Icons.person, color: Colors.white),
                 ),
               ),
               CircleAvatar(

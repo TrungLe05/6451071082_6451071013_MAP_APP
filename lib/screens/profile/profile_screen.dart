@@ -40,7 +40,8 @@ class ProfileScreen extends StatelessWidget {
         children: [
           const CircleAvatar(
             radius: 32,
-            backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+            foregroundImage: NetworkImage('https://i.pravatar.cc/300'),
+            child: Icon(Icons.person, color: Colors.white),
           ),
           const SizedBox(width: 16),
           Expanded(

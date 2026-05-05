@@ -127,6 +127,11 @@ class _EditBankAccountScreenState extends State<EditBankAccountScreen> {
               height: 40,
               width: 80,
               fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const Icon(
+                Icons.account_balance,
+                size: 40,
+                color: Colors.grey,
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(

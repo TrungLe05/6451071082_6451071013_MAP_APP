@@ -110,7 +110,8 @@ class _MystoreScreenState extends State<MystoreScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircleAvatar(
-                    backgroundImage: NetworkImage(category.categoryImage),
+                    foregroundImage: NetworkImage(category.categoryImage),
+                    child: const Icon(Icons.image, color: Colors.grey),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -235,7 +236,15 @@ class _MystoreScreenState extends State<MystoreScreen> {
                   child: Container(
                     color: Colors.grey[300],
                     child: Center(
-                      child: Image(image: NetworkImage(product.iamgeUrl)),
+                      child: Image.network(
+                        product.iamgeUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(
+                          Icons.broken_image,
+                          size: 48,
+                          color: Colors.grey,
+                        ),
+                      ),
                     ),
                   ),
                 ),
