@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:store/controller/update_account_controller.dart';
 
@@ -12,9 +13,12 @@ class ChangeDateOfBirthScreen extends StatefulWidget {
 class _ChangeDateOfBirthScreenState extends State<ChangeDateOfBirthScreen> {
   final TextEditingController _dateController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final UpdateAccountController _controller = UpdateAccountController();
+
+  late final UpdateAccountController _controller;
+
   bool _isLoading = false;
   DateTime? _selectedDate;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,21 +51,7 @@ class _ChangeDateOfBirthScreenState extends State<ChangeDateOfBirthScreen> {
               SizedBox(
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: _isLoading
-                      ? null
-                      : () async {
-                          if (_formKey.currentState!.validate()) {
-                            if (_selectedDate == null) return;
-                            setState(() {
-                              _isLoading = true;
-                            });
-                            await _controller.updateDateOfBirth(_selectedDate!);
-                            setState(() {
-                              _isLoading = false;
-                            });
-                            Navigator.pop(context);
-                          }
-                        },
+                  onPressed: _isLoading ? null : _handleSave,
                   child: _isLoading
                       ? const CircularProgressIndicator(color: Colors.white)
                       : const Text('Save'),
@@ -74,7 +64,24 @@ class _ChangeDateOfBirthScreenState extends State<ChangeDateOfBirthScreen> {
     );
   }
 
-  /// ===== Date Picker =====
+  Future<void> _handleSave() async {
+    if (!_formKey.currentState!.validate()) return;
+    if (_selectedDate == null) return;
+
+    setState(() => _isLoading = true);
+
+    try {
+      await _controller.updateDateOfBirth(_selectedDate!);
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        Get.snackbar('Lỗi', 'Cập nhật thất bại: $e');
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
   Future<void> _pickDate() async {
     final DateTime now = DateTime.now();
     final DateTime? pickedDate = await showDatePicker(

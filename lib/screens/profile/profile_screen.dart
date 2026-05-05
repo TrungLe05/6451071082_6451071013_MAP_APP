@@ -40,7 +40,9 @@ class ProfileScreen extends StatelessWidget {
         children: [
           const CircleAvatar(
             radius: 32,
-            backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+            backgroundImage: NetworkImage(
+              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-image-182145777.jpg',
+            ),
           ),
           const SizedBox(width: 16),
           Expanded(

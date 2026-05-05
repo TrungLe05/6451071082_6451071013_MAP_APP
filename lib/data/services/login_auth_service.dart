@@ -9,6 +9,7 @@ class AuthService {
     String email,
     String password,
   ) async {
+    print("Log: Email:  ${email}, password: ${password}");
     try {
       UserCredential credential = await _auth.signInWithEmailAndPassword(
         email: email,
