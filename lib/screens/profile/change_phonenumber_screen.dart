@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:store/controller/login_controller.dart';
 import 'package:store/controller/update_account_controller.dart';
 
 class ChangePhoneNumberScreen extends StatefulWidget {
@@ -14,6 +16,16 @@ class _ChangePhoneNumberScreenState extends State<ChangePhoneNumberScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final UpdateAccountController _controller = UpdateAccountController();
   bool _isLoading = false;
+  @override
+  void initState() {
+    super.initState();
+    final AuthController auth = Get.find<AuthController>();
+    setState(() {
+      final currentUser = auth.currentUser!;
+      _phoneController.text = currentUser.phone;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

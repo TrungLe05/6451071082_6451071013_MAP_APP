@@ -17,7 +17,7 @@ class VerifyEmailScreen extends StatelessWidget {
             children: [
               /// Image
               Image.asset(
-                'assets/images/animations/sammy-line-man-receives-amail.png',
+                'assets/images/animations/sammy-line-man-receives-a-mail.png',
                 height: 200,
               ),
               const SizedBox(height: 32),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:store/controller/login_controller.dart';
 import 'package:store/controller/update_account_controller.dart';
 
 class ChangeEmailScreen extends StatefulWidget {
@@ -12,6 +14,18 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final UpdateAccountController _controller = UpdateAccountController();
   bool _isLoading = false;
+
+  // final UpdateAccountController controller = Get.put(UpdateAccountController());
+  @override
+  void initState() {
+    super.initState();
+    final authController = Get.find<AuthController>();
+    final user = authController.currentUser;
+    if (user != null) {
+      _emailController.text = user.email;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
