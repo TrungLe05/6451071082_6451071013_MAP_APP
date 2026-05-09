@@ -25,8 +25,8 @@ class AddressModel {
       street: map['street'] ?? '',
       number: map['number'] ?? '',
       isDefault: map['isDefault'] ?? false,
-      latitude: 0.0,
-      longitude: 0.0,
+      latitude: (map['latitude'] ?? 0).toDouble(),
+      longitude: (map['longitude'] ?? 0).toDouble(),
     );
   }
   Map<String, dynamic> toMap() {
@@ -36,6 +36,8 @@ class AddressModel {
       'street': street,
       'number': number,
       'isDefault': isDefault,
+      'latitude': latitude,
+      'longitude': longitude,
       'createdAt': DateTime.now(),
     };
   }

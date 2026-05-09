@@ -50,22 +50,7 @@ class _ChangeUsernameScreenState extends State<ChangeUsernameScreen> {
               SizedBox(
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: _isLoading
-                      ? null
-                      : () async {
-                          if (_formKey.currentState!.validate()) {
-                            setState(() {
-                              _isLoading = true;
-                            });
-                            await _controller.updateUsername(
-                              _usernameController.text.trim(),
-                            );
-                            setState(() {
-                              _isLoading = false;
-                            });
-                            Navigator.pop(context);
-                          }
-                        },
+                  onPressed: _isLoading ? null : _handleSave,
                   child: _isLoading
                       ? const CircularProgressIndicator(color: Colors.white)
                       : const Text('Save'),
@@ -76,6 +61,30 @@ class _ChangeUsernameScreenState extends State<ChangeUsernameScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _handleSave() async {
+    if (_formKey.currentState!.validate()) {
+      setState(() => _isLoading = true);
+
+      try {
+        await _controller.updateUsername(_usernameController.text.trim());
+
+        if (!mounted) return;
+
+        Navigator.pop(context);
+      } catch (e) {
+        if (!mounted) return;
+
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Lỗi: ${e.toString()}')));
+      } finally {
+        if (mounted) {
+          setState(() => _isLoading = false);
+        }
+      }
+    }
   }
 
   @override

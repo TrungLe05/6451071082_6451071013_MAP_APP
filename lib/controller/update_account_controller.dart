@@ -50,6 +50,13 @@ class UpdateAccountController extends GetxController {
     await _service.updatePhone(phone);
   }
 
+  Future<void> updatePassword(
+    String currentPassword,
+    String newPassword,
+  ) async {
+    await _service.updatePassword(currentPassword, newPassword);
+  }
+
   Stream getUserData() {
     return _service.getUserData();
   }

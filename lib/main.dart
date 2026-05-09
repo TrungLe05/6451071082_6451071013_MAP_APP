@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:store/controller/cart_controller.dart';
+import 'package:store/controller/notification_controller.dart';
+import 'package:store/controller/order_controller.dart';
+import 'package:store/controller/settings_controller.dart';
+import 'package:store/controller/wishlist_controller.dart';
 import 'app/app.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
@@ -9,5 +14,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   Get.put(AuthController());
+  Get.put(NotificationController());
+  Get.put(CartController());
+  Get.put(OrderController());
+  Get.put(WishlistController());
+  Get.put(SettingsController());
   runApp(MyApp());
 }

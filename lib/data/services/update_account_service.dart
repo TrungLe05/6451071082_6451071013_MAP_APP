@@ -76,6 +76,39 @@ class UpdateAccountService {
     await _firestore.collection('users').doc(uid).update({'email': user.email});
   }
 
+  Future<void> updatePassword(
+    String currentPassword,
+    String newPassword,
+  ) async {
+    final user = _auth.currentUser!;
+
+    if (user.email == null) {
+      throw Exception("Không tìm thấy email người dùng");
+    }
+
+    try {
+      // Xác thực lại người dùng với mật khẩu hiện tại
+      final credential = EmailAuthProvider.credential(
+        email: user.email!,
+        password: currentPassword,
+      );
+      await user.reauthenticateWithCredential(credential);
+
+      // Cập nhật mật khẩu mới
+      await user.updatePassword(newPassword);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'wrong-password') {
+        throw Exception("Mật khẩu hiện tại không đúng");
+      } else if (e.code == 'weak-password') {
+        throw Exception("Mật khẩu mới quá yếu");
+      } else if (e.code == 'requires-recent-login') {
+        throw Exception("Vui lòng đăng nhập lại để đổi mật khẩu");
+      } else {
+        throw Exception(e.message ?? "Lỗi khi đổi mật khẩu");
+      }
+    }
+  }
+
   Stream<DocumentSnapshot> getUserData() {
     final uid = _auth.currentUser!.uid;
     return _firestore.collection('users').doc(uid).snapshots();

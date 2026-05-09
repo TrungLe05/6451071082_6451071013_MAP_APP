@@ -16,6 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _navigateToOnboarding() {
     Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, '/onboarding');
     });
   }

@@ -38,30 +38,32 @@ class _ChangeNameScreenState extends State<ChangeNameScreen> {
               ),
             ),
             const SizedBox(height: 30),
-            ElevatedButton(
-              onPressed: () async {
-                final newName = _controller.text.trim();
-                if (newName.isEmpty) return;
-                try {
-                  await UpdateAccountController().changeName(newName);
-                  if (!mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Tên đã được cập nhật thành công"),
-                    ),
-                  );
-                  Navigator.pop(context, true);
-                } catch (e) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text("Lỗi: $e")));
-                }
-              },
-              child: const Text('Lưu'),
-            ),
+            ElevatedButton(onPressed: _handleSave, child: const Text('Lưu')),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _handleSave() async {
+    final newName = _controller.text.trim();
+    if (newName.isEmpty) return;
+
+    try {
+      await UpdateAccountController().changeName(newName);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Tên đã được cập nhật thành công")),
+      );
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Lỗi: $e")));
+    }
   }
 }
